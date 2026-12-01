@@ -6,7 +6,8 @@ const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;',
 const money = value => `${value.toLocaleString('ko-KR')}원`;
 
 export async function renderTool(main, key, context={}) {
-  if (key === 'marble') await renderOnlineMarble(main,context);
+  if (key === 'saju-2027') {const {renderSaju2027}=await import('./saju-2027.js?v=20261201-saju');await renderSaju2027(main,context);}
+  else if (key === 'marble') await renderOnlineMarble(main,context);
   else if (key === 'stack') {const {renderStackTower}=await import('./stack-tower.js?v=20261115-free-recycle');await renderStackTower(main,context);}
   else if (key === 'baseball') {const {renderBaseballGame}=await import('./baseball-game.js?v=20261028-clean-heading');await renderBaseballGame(main,context);}
   else if (key === '2048') {const {render2048}=await import('./game2048.js?v=20261028-clean-heading');await render2048(main,context);}
