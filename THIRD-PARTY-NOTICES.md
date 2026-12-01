@@ -56,3 +56,7 @@ Mediabunny 1.62.1 is bundled without library source modifications in `dist/video
 ## 야구공 게임
 Matter.js 0.20.0 (MIT), https://github.com/liabru/matter-js . 라이선스는 dist/baseball/matter-LICENSE.txt, 공식 소스는 src/vendor/matter.cjs에 포함합니다. 물리 엔진은 브라우저와 점수 검증 서버에서 동일한 버전을 사용합니다. 스포츠공 그림·게임 규칙·UI는 자체 작성했습니다.
 
+
+# lunar-javascript 역법
+
+공식 출처: https://github.com/6tail/lunar-javascript (1.7.8, 5c92e62c904ba5cc0b62f032796aeef433702268). 원본 소스는 src/saju/lunar-v1.7.8.cjs, MIT 라이선스 전문은 dist/saju-calendar-LICENSE.txt에 포함합니다. 로컬 브라우저 계산에 사용하며 생년월일시는 라이브러리나 외부 서버로 전송하지 않습니다.
