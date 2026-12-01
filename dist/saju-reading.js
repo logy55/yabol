@@ -1,5 +1,6 @@
 import {ELEMENTS,validateSummary,balance,dominant} from './saju-core.js?v=20261201-saju';
 import {getTeam} from './teams.js?v=20261024-member-records';
+import {pickSajuPlayer,PLAYER_DATA_DATE} from './saju-players.js?v=20261201-saju-players';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const el=e=>ELEMENTS[e],tag=e=>`<span class="sj-element" data-element="${el(e).theme}">${el(e).name} ${el(e).han}</span>`,percent=n=>(n/10).toFixed(1)+'%';
 
@@ -33,24 +34,24 @@ const BALLPARK_ROUTINES=[
 const EVERYDAY_ACTIVITIES=['새로운 것을 배우거나, 글을 쓰거나, 작은 계획을 세워보세요.','친구와 이야기하거나 사진·글로 생각을 표현해 보세요.','일정을 정리하거나 모임을 챙기고, 친구 사이의 의견을 맞춰보세요.','책상이나 기록을 정리하고, 문제를 차근차근 풀어보세요.','궁금한 것을 찾아보고, 조용히 책을 읽거나 생각을 정리해 보세요.'];
 export function baseballReading(summary,teamId){
   const s=validateSummary(summary),team=getTeam(teamId),theme=team&&FAN_THEMES[team.id],style=FAN_STYLES[dominant(s)],b=balance(s);
-  return {team,style,element:dominant(s),useful:b.useful,headline:team?`${team.name}와 함께하는 2027 시즌`:'야구와 함께하는 나의 2027 시즌',motto:theme?.motto||'오늘도 좋아하는 야구와 함께!',fanLine:theme?`${theme.short} 팬심을 담아, ${style.cheer}!`:style.cheer,teamMission:theme?.mission||'오늘 기억에 남은 좋은 플레이를 하나 골라 보세요.',energy:s.yin<=2?'득점 순간엔 벌떡! 신나게 응원하되 함께 보는 사람과 박자도 맞춰 주세요.':s.yin>=6?'조용히 봐도 팬심은 진심! 편한 방식으로 몰입하고, 반가운 장면은 친구와 나눠 보세요.':'응원할 땐 확실하게, 쉴 땐 여유롭게! 경기 분위기에 맞춰 나만의 속도로 즐겨 보세요.',routine:BALLPARK_ROUTINES[b.useful]};
+  return {team,style,player:pickSajuPlayer(s,teamId),element:dominant(s),useful:b.useful,headline:team?`${team.name}와 함께하는 2027 시즌`:'야구와 함께하는 나의 2027 시즌',motto:theme?.motto||'오늘도 좋아하는 야구와 함께!',fanLine:theme?`${theme.short} 팬심을 담아, ${style.cheer}!`:style.cheer,teamMission:theme?.mission||'오늘 기억에 남은 좋은 플레이를 하나 골라 보세요.',energy:s.yin<=2?'득점 순간엔 벌떡! 신나게 응원하되 함께 보는 사람과 박자도 맞춰 주세요.':s.yin>=6?'조용히 봐도 팬심은 진심! 편한 방식으로 몰입하고, 반가운 장면은 친구와 나눠 보세요.':'응원할 땐 확실하게, 쉴 땐 여유롭게! 경기 분위기에 맞춰 나만의 속도로 즐겨 보세요.',routine:BALLPARK_ROUTINES[b.useful]};
 }
 export function baseballMarkup(summary,teamId){
   const r=baseballReading(summary,teamId);
   return `<section class="sj-baseball" data-element="${el(r.element).theme}" aria-labelledby="sj-baseball-title">
     <header class="sj-baseball-heading"><div><p class="sj-kicker">재미로 보는 야구 운세</p><h2 id="sj-baseball-title">${esc(r.headline)}</h2><p>${esc(r.motto)}</p></div>${r.team?`<img src="${r.team.logo}" alt="${esc(r.team.name)} 로고" width="64" height="64" decoding="async">`:''}</header>
     <div class="sj-baseball-grid">
-      <article><span class="sj-baseball-label">나의 응원 캐릭터</span><h3>${r.style.title}</h3><p>${r.style.copy}</p><p class="sj-baseball-aside">${r.energy}</p></article>
+      <article class="sj-player-card"><span class="sj-baseball-label">나의 응원 선수</span><h3>${r.player?esc(r.player.name):'응원 구단을 확인해 주세요'}</h3>${r.player?`<p class="sj-player-meta">${esc(r.team.name)} · ${esc(r.player.position)}</p><p>${esc(r.player.reason)}</p><a class="sj-player-source" href="${r.player.source}" target="_blank" rel="noopener noreferrer">KBO 선수 기록 보기</a>`:'<p>회원 정보에 응원 구단이 있으면 그 팀의 실제 선수를 추천해 드려요.</p>'}<p class="sj-baseball-aside">${r.energy}</p></article>
       <article><span class="sj-baseball-label">응원 구단과 나의 케미</span><h3>내 팀에 힘을 보내는 방법</h3><p>${esc(r.fanLine)}</p><p class="sj-baseball-aside">${esc(r.teamMission)}</p></article>
       <article><span class="sj-baseball-label">올해의 직관 미션</span><h3>승패 말고, 이런 재미도!</h3><p>${r.style.mission}</p></article>
       <article data-element="${el(r.useful).theme}"><span class="sj-baseball-label">나만의 야구장 루틴</span><h3>${el(r.useful).name}의 기운을 살짝 더해요</h3><p>${r.routine}</p></article>
-    </div><p class="sj-small sj-baseball-note">나의 오행과 응원 구단을 야구에 빗대어 풀어본 재미용 콘텐츠예요.</p>
+    </div><p class="sj-small sj-baseball-note">나의 오행과 관전 스타일을 연결한 재미용 추천이에요.</p><p class="sj-small sj-player-date">선수 정보: ${PLAYER_DATA_DATE.replaceAll('-','.')} 확인 · 2026시즌과 확정 이적 기준</p>
   </section>`;
 }
 export function relationshipLabel(r){return r.kind==='support'?'서로 힘이 되는 사이':r.kind==='similar'?(r.label.startsWith('잘')?'마음이 잘 통하는 사이':'닮아서 더 이해가 필요한 사이'):r.kind==='balance'?'서로 부족한 점을 채우는 사이':'다르지만 맞춰갈 수 있는 사이';}
 function polarityCopy(s){const y=8-s.yin;return y>=6?'밖으로 표현하고 먼저 움직이는 힘이 많은 편이에요. 시작을 잘하는 만큼, 결정하기 전에 한 번 더 생각하는 여유를 가져보세요.':s.yin>=6?'차분하게 살피고 깊이 생각하는 힘이 많은 편이에요. 충분히 생각한 뒤 작은 행동 하나로 옮겨보면 좋아요.':y>s.yin?'생각을 표현하고 새로운 일을 시도하는 쪽에 조금 더 가까워요. 시작하는 힘에 차분하게 돌아보는 시간을 더해보세요.':s.yin>y?'먼저 관찰하고 생각을 정리하는 쪽에 조금 더 가까워요. 마음속 생각을 편한 사람과 나누면 장점이 더 잘 드러나요.':'밖으로 표현하는 힘과 안으로 생각하는 힘이 고르게 있어요. 상황에 맞게 앞서 움직이기도, 한발 물러서기도 좋은 편이에요.';}
 const role=(day,e)=>['나답게 움직이고 함께하기','생각을 표현하고 결과 만들기','계획을 실행하고 생활 챙기기','약속을 지키고 책임 다하기','배우고 쉬면서 힘 채우기'][(e-day+5)%5];
-function annual(s,b){const helpful=[b.useful,b.helpful].filter(e=>[1,2].includes(e));return `<section class="sj-year-card"><div><p class="sj-kicker">2027년, 나에게 어떤 해일까?</p><h2>${helpful.length?'필요한 힘을 일상에서 꺼내 쓰는 해':'서두르지 않고 나의 균형을 찾는 해'}</h2><p>2027년은 사주에서 <strong>따뜻한 불과 단단한 흙의 기운</strong>으로 읽어요. 나에게는 <strong>${role(s.dayElement,1)}</strong>, <strong>${role(s.dayElement,2)}</strong>가 올해의 키워드예요.</p><p>${helpful.length?`${helpful.map(e=>el(e).name).join('·')}의 기운을 도움이 되는 쪽으로 봤어요. 말로 나누고, 계획을 정리하고, 작은 일부터 실천해 보세요.`:`무조건 더 바쁘게 움직이기보다는 ${el(b.useful).name}의 방식으로 내게 필요한 여유를 만들어 보세요.`}</p><small>사주에서 새해의 시작은 입춘이에요. 이 풀이는 2027년 2월 4일 입춘 이후를 기준으로 해요.</small></div><div class="sj-year-seal" aria-hidden="true">丁<br>未</div></section>`;}
+function annual(s,b){const helpful=[b.useful,b.helpful].filter(e=>[1,2].includes(e));return `<section class="sj-year-card"><div><p class="sj-kicker">2027년, 나에게 어떤 해일까?</p><h2>${helpful.length?'필요한 힘을 일상에서 꺼내 쓰는 해':'서두르지 않고 나의 균형을 찾는 해'}</h2><p>2027년은 사주에서 <strong>따뜻한 불과 단단한 흙의 기운</strong>으로 읽어요. 나에게는 <strong>${role(s.dayElement,1)}</strong>, <strong>${role(s.dayElement,2)}</strong>가 올해의 키워드예요.</p><p>${helpful.length?`${helpful.map(e=>el(e).name).join('·')} 기운은 올해 도움이 되는 쪽으로 봤어요. 말로 나누고, 계획을 정리하고, 작은 일부터 실천해 보세요.`:`무조건 더 바쁘게 움직이기보다는 ${el(b.useful).name}의 방식으로 내게 필요한 여유를 만들어 보세요.`}</p><small>사주에서 새해의 시작은 입춘이에요. 이 풀이는 2027년 2월 4일 입춘 이후를 기준으로 해요.</small></div><div class="sj-year-seal" aria-hidden="true">丁<br>未</div></section>`;}
 const strengthCopy=b=>b.strength==='신강'?'내 힘이 강한 편':b.strength==='신약'?'도움을 채우면 좋은 편':'균형이 좋은 편';
 export function sajuFortuneMarkup(summary,name='회원',teamId=null){
   const s=validateSummary(summary),b=balance(s),d=el(s.dayElement),main=el(dominant(s)),missing=ELEMENTS.filter((_,i)=>s.counts[i]===0&&s.power[i]===0).map(e=>e.name),strong=ELEMENTS.filter((_,i)=>s.power[i]>=300).map(e=>e.name),weak=ELEMENTS.filter((_,i)=>s.power[i]>0&&s.power[i]<=100).map(e=>e.name);
@@ -68,7 +69,7 @@ export function sajuFortuneMarkup(summary,name='회원',teamId=null){
     <section class="sj-section"><div class="sj-section-heading"><h2>내 기운의 균형은 어떨까?</h2><span>나를 돕는 힘 살펴보기</span></div>
       <div class="sj-strength"><div><span>나를 돕는 기운의 비중</span><strong>${percent(b.support)}</strong></div><div><span>내 기운의 균형</span><strong class="sj-strength-label">${strengthCopy(b)}</strong></div></div>
       <dl class="sj-evidence"><div><dt>태어난 계절</dt><dd>${s.monthSupport?'태어난 달의 기운이 나를 받쳐주는 쪽이에요.':'태어난 달의 기운이 나를 직접 받쳐주는 쪽은 아니에요.'}</dd></div><div><dt>내 기운의 뿌리</dt><dd>나와 같은 기운이 숨은 곳은 ${s.roots}곳이에요. ${s.roots?'나를 받쳐주는 바탕으로 봐요.':'스스로 힘을 채우는 시간을 챙기면 좋아요.'}</dd></div><div><dt>주변의 도움</dt><dd>주변의 큰 기운 3개 중 ${s.stemSupport}개가 나와 같거나 나에게 힘을 보태는 쪽이에요.</dd></div></dl>
-      <p>${b.strength==='신강'?'나를 받쳐주는 힘이 많은 편이에요. 힘을 더 쌓기보다 표현하고 나누면서 결과로 이어보세요.':b.strength==='신약'?'혼자 밀어붙이기보다 배우고 쉬면서 도움을 채우면 좋아요. 충분히 준비하고 내 속도를 지키는 데 초점을 맞춰보세요.':'나를 돕는 힘과 밖으로 쓰는 힘이 비교적 고르게 있어요. 어느 한쪽에 치우치기보다 지금의 균형을 이어가 보세요.'}</p>
+      <aside class="sj-balance-note" aria-label="내 기운 균형 요약"><span>내 기운 균형 요약</span><p><mark>${b.strength==='신강'?'나를 받쳐주는 힘이 많은 편이에요. 힘을 더 쌓기보다 표현하고 나누면서 결과로 이어보세요.':b.strength==='신약'?'혼자 밀어붙이기보다 배우고 쉬면서 도움을 채우면 좋아요. 충분히 준비하고 내 속도를 지키는 데 초점을 맞춰보세요.':'나를 돕는 힘과 밖으로 쓰는 힘이 비교적 고르게 있어요. 어느 한쪽에 치우치기보다 지금의 균형을 이어가 보세요.'}</mark></p></aside>
     </section>
     <section class="sj-section"><div class="sj-section-heading"><h2>어떤 기운을 더하면 좋을까?</h2><span>많고 적음을 함께 살펴봐요</span></div>
       <div class="sj-cycle" aria-label="목에서 화, 토, 금, 수를 거쳐 목으로 이어지는 기운">${ELEMENTS.map((_,i)=>tag(i)).join('<span aria-hidden="true">·</span>')}</div><p>기운은 서로 힘을 보태기도 하고, 너무 강해지지 않게 조절하기도 해요. 단순히 없는 기운을 채우기보다는 나에게 필요한 균형을 찾는 것이 중요해요.</p>
@@ -83,7 +84,7 @@ export function sajuFortuneMarkup(summary,name='회원',teamId=null){
       <p>사주 8글자는 각각 1개로 세어요. 숨은 기운(지장간)은 1개면 1, 2개면 0.7·0.3, 3개면 0.6·0.3·0.1로 나누고, 태어난 달은 1.5배로 반영해요. 계절에 따른 강약(왕·상·휴·수·사)은 1.5·1.2·1.0·0.8·0.6으로 계산해요.</p>
       <p>나를 나타내는 기운을 ‘일간’, 계절·뿌리·주변에서 받는 도움을 ‘득령·득지·득세’라고 불러요. 나를 돕는 기운이 60% 이상이면 신강, 40% 이하면 신약, 그 사이는 중화로 나눠요. 화면에서는 이를 쉬운 말로 풀어 썼어요.</p>
       <p>가장 필요한 기운은 용신, 함께하면 좋은 기운은 희신, 넘치지 않게 조절할 기운은 기신에 해당해요. 강약과 분포의 차이를 줄이는 참고 모형(억부법)이며, 전문 감정을 대신하지 않아요. 특별한 사주 구조나 긴 인생 주기(대운)까지 판단하지는 않고, 해석 방식에 따라 풀이가 달라질 수 있어요.</p>
-      <p>생년월일시와 사주 원국 8글자는 서버로 보내거나 보관하지 않아요. 다시 볼 때 필요한 음양·오행 요약과 연결 개수만 별도로 저장해요. 야구 운세는 이 요약과 현재 응원 구단으로 만들며, 추가 정보는 저장하지 않아요.</p>
+      <p>생년월일시와 사주 원국 8글자는 서버로 보내거나 보관하지 않아요. 다시 볼 때 필요한 음양·오행 요약과 연결 개수만 별도로 저장해요. 야구 운세는 이 요약과 현재 응원 구단으로 만들며, 추가 정보는 저장하지 않아요. 응원 선수는 내게 두드러지는 기운과 관전 방식으로 구단별 추천 후보 5명 중 한 명을 골라요. 선수 소속은 2026시즌 KBO 공식 선수 정보와 확정 이적을 확인했으며, 계약이 정해지지 않은 FA 선수는 후보에서 제외했어요.</p>
       <p><a href="https://github.com/6tail/lunar-javascript" target="_blank" rel="noopener noreferrer">역법 라이브러리</a> · <a href="https://astro.kasi.re.kr/kor/life/post/calendarData?search_year=2027" target="_blank" rel="noopener noreferrer">한국천문연구원 2027 달력자료</a></p>
     </details>
   </div>`;
