@@ -13,6 +13,7 @@ function hull(points){const a=points.map(p=>p.slice(0,2)).sort((a,b)=>a[0]-b[0]|
 function polygon(ctx,points){ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(const p of points.slice(1))ctx.lineTo(p[0],p[1]);ctx.closePath();}
 export class CubeRenderer{
  constructor(canvas,board){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.board=board;this.size=0;this.yaw=-.56;this.pitch=.4;this.faces=[];this.paths=[];this.tween=null;this.activeFace=0;this.zoom=1;this.viewDirty=false;}
+ showOverview(){this.yaw=-.56;this.pitch=.4;this.zoom=1;this.tween=null;this.prepare();}
  resize(){const size=Math.round(this.canvas.getBoundingClientRect().width);if(!size)return;this.size=size;const dpr=Math.min(2,window.devicePixelRatio||1);this.canvas.width=Math.round(size*dpr);this.canvas.height=Math.round(size*dpr);this.ctx.setTransform(dpr,0,0,dpr,0,0);this.prepare();}
  prepare(){if(!this.size)return;this.viewDirty=false;this.faces=cubeFaces(this.yaw,this.pitch,this.size,this.zoom);this.activeFace=this.faces.reduce((a,b)=>a.depth>b.depth?a:b).face;this.paths=this.board.arrows.map(a=>a.cells.map(c=>this.cell(a.face,c)));}
  cell(face,c){const w=this.board.width,x=-.97+(c%w+.5)*1.94/w,y=-.97+(Math.floor(c/w)+.5)*1.94/w;return projectPoint(facePoint(face,x,y),this.yaw,this.pitch,this.size,this.zoom);}
