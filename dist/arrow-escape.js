@@ -1,5 +1,5 @@
-import {RULES,FACE_NAMES,validateBoard,formatClearTime,arrowLeaders} from './arrow-escape/cube-core.js?v=20261205-cube-opening';
-import {CubeRenderer} from './arrow-escape/cube-renderer.js?v=20261205-cube-opening';
+import {RULES,FACE_NAMES,validateBoard,formatClearTime,arrowLeaders} from './arrow-escape/cube-core.js?v=20261205-cube-opening2';
+import {CubeRenderer} from './arrow-escape/cube-renderer.js?v=20261205-cube-opening2';
 import {GameClock} from './game-clock.js?v=20261027-snake-retired';
 const trophy='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3h4v3a5 5 0 0 1-5 5 5 5 0 0 1-3 2v3h4v2H7v-2h4v-3a5 5 0 0 1-3-2 5 5 0 0 1-5-5V6h4V3zm0 5H5v1a3 3 0 0 0 2 3V8zm10 0v4a3 3 0 0 0 2-3V8z"/></svg>';
 const baseball='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fffdf8" stroke="#9cabbc" stroke-width="1.15"/><g fill="none" stroke="#ce5d67" stroke-width="1.1" stroke-linecap="round"><path d="M6 4.5c5 4 5 11 0 15M18 4.5c-5 4-5 11 0 15"/><path d="m6.2 6 2.2-.3m-.6 3.3 2.2-.3m-1.8 3.5h2.2m-2.6 3.2 2.1.5m-3.6 2.3 1.9.9m9.6-13.1-2.2-.3m.6 3.3-2.2-.3m1.8 3.5h-2.2m2.6 3.2-2.1.5m3.6 2.3-1.9.9"/></g></svg>';
