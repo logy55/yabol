@@ -37,3 +37,10 @@
 .tt-chain-flash{animation:tt-chain-flash 1s ease-out both}
 @keyframes tt-chain-flash{0%,72%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.tt-chain-flash{animation:none}}
+
+/* Preview first; compact, unselectable statistics stay at the foot of the side rail. */
+.tt-side{width:76px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.tt-side *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.tt-side .tt-scoreboard{margin-top:auto}.tt-side .tt-side-levels{display:flex!important;flex-direction:column;gap:8px}.tt-hold canvas{height:28px}.tt-next canvas{height:100px}
+@media(max-width:760px) and (orientation:portrait){.tt-dialog{--tt-height:min(calc(100svh - 118px),calc((100vw - 66px)*2))}.tt-side{width:48px;gap:5px}.tt-side .tt-scoreboard{padding:5px 3px;gap:5px}.tt-side .tt-scoreboard span{font-size:7.5px}.tt-side .tt-scoreboard strong{font-size:16px;line-height:1.3}.tt-side .tt-scoreboard [data-tt-time]{font-size:12px}.tt-side .tt-side-levels{gap:5px}.tt-side-levels strong{font-size:15px!important}.tt-hold canvas{height:20px}.tt-next canvas{height:72px}.tt-dialog[data-mode=battle] .tt-hold canvas,.tt-dialog[data-mode=battle] .tt-next canvas{height:18px}}
+@media(max-height:760px) and (orientation:landscape){.tt-side{width:64px;gap:5px}.tt-side .tt-scoreboard{gap:4px;padding:5px}.tt-side .tt-scoreboard strong{font-size:15px;line-height:1.15}.tt-side .tt-side-levels{gap:4px}.tt-side-levels strong{font-size:15px!important}.tt-hold canvas{height:20px}.tt-next canvas{height:60px}.tt-dialog[data-mode=battle] .tt-hold canvas,.tt-dialog[data-mode=battle] .tt-next canvas{height:16px}}
+
+.tt-play,.tt-play *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.tt-event-art{-webkit-user-drag:none}

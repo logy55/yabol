@@ -1,5 +1,5 @@
-import{createTetrisPlayer}from'./tetris/player.js?v=tetris-combo-v3';
-import{renderTetrisBattle}from'./tetris/room.js?v=tetris-combo-v3';
+import{createTetrisPlayer}from'./tetris/player.js?v=tetris-side-v4';
+import{renderTetrisBattle}from'./tetris/room.js?v=tetris-side-v4';
 const trophy='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3h4v3a5 5 0 0 1-5 5 5 5 0 0 1-3 2v3h4v2H7v-2h4v-3a5 5 0 0 1-3-2 5 5 0 0 1-5-5V6h4V3zm0 5H5v1a3 3 0 0 0 2 3V8zm10 0v4a3 3 0 0 0 2-3V8z"/></svg>';
 export function tetrisLeaders(entries=[]){return entries.filter(e=>typeof e?.userId==='string'&&typeof e.name==='string'&&Number.isSafeInteger(e.score)&&e.score>0&&Number.isSafeInteger(e.lines)&&e.lines>=0&&Number.isSafeInteger(e.elapsedMs)&&e.elapsedMs>0&&Number.isFinite(e.at)).sort((a,b)=>b.score-a.score||b.lines-a.lines||a.elapsedMs-b.elapsedMs||a.at-b.at||a.userId.localeCompare(b.userId)).slice(0,30);}
 export async function renderTetris(main,{db,actor,signal,isCurrent=()=>true}={}){
