@@ -22,7 +22,7 @@
 .tt-event-art{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 0 #06172b70)}
 .tt-event-name{font-family:Impact,"Arial Black",system-ui,sans-serif;font-size:clamp(22px,5vw,36px);font-style:italic;font-weight:900;letter-spacing:.04em;color:#e3f4ff;-webkit-text-stroke:1px #345c80;text-shadow:2px 3px 0 #071a31}
 .tt-event-detail{font-size:clamp(13px,3vw,20px);font-style:italic;font-weight:900;letter-spacing:.13em;color:#f8e3ae;margin-top:-3px;text-shadow:0 2px 0 #102944,0 0 5px #102944}
-.tt-event-detail:empty{display:none}.tt-event-points{font-size:clamp(14px,3.5vw,22px);font-weight:900;color:#fff;margin-top:5px;text-shadow:0 2px 0 #102944,0 0 7px #102944}
+.tt-event-detail:empty{display:none}
 .tt-event-fly{animation:tt-clear-fly 1.45s cubic-bezier(.16,.7,.21,1) both}
 @keyframes tt-clear-fly{0%{opacity:0;transform:translate(108%,-50%) scale(.94)}22%{opacity:1;transform:translate(-2%,-50%) scale(1.04)}32%,68%{opacity:1;transform:translate(0,-50%) scale(1)}100%{opacity:0;transform:translate(-112%,-50%) scale(.96)}}
 .tt-chain{position:absolute;z-index:2;bottom:15%;left:9px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none}
@@ -31,7 +31,7 @@
 .tt-combo strong{font-family:Impact,"Arial Black",system-ui,sans-serif;font-size:36px;font-style:italic;font-weight:900;color:#f7dc99;-webkit-text-stroke:.5px #a57833}.tt-combo span{font-family:Impact,"Arial Black",system-ui,sans-serif;font-size:14px;font-style:italic;font-weight:900;letter-spacing:.02em}.tt-combo-pop{animation:tt-combo-pop .22s ease-out}
 @keyframes tt-combo-pop{0%{transform:skewY(-4deg) scale(.8)}60%{transform:skewY(-4deg) scale(1.12)}100%{transform:skewY(-4deg) scale(1)}}
 .tt-drop-fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}.tt-board:not([data-phase=playing]) .tt-drop-fx{visibility:hidden}
-@media(max-height:500px) and (orientation:landscape){.tt-combo strong{font-size:26px}.tt-combo span{font-size:11px}.tt-b2b{font-size:8px}.tt-event-detail{font-size:12px}.tt-event-points{font-size:15px}}
+@media(max-height:500px) and (orientation:landscape){.tt-combo strong{font-size:26px}.tt-combo span{font-size:11px}.tt-b2b{font-size:8px}.tt-event-detail{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.tt-event-fly{animation:none;transform:translateY(-50%)}.tt-combo-pop{animation:none}.tt-event{will-change:auto}}
 
 .tt-chain-flash{animation:tt-chain-flash 1s ease-out both}
@@ -51,3 +51,10 @@
 @media(max-height:760px) and (orientation:landscape){.tt-side{width:72px}.tt-next canvas{height:72px}.tt-hold canvas{height:24px}.tt-combo strong{font-size:40px}.tt-combo span{font-size:18px}.tt-b2b{font-size:10px}.tt-dialog[data-mode=battle] .tt-hold canvas,.tt-dialog[data-mode=battle] .tt-next canvas{height:18px}}
 .tt-board,.tt-side{touch-action:none;overscroll-behavior:none}.tt-canvas,.tt-drop-fx{pointer-events:none}.tt-play,.tt-play *{-webkit-user-drag:none}.tetris-dialog-open{overscroll-behavior:none}
 .tt-dialog,.tt-dialog *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+
+/* Every line-clear has its own original graphic; B2B travels with that clear. */
+.tt-event-detail{font-size:clamp(18px,5.5vw,26px);line-height:1.2;margin:2px 0 0;letter-spacing:.09em;color:#f8d59f}.tt-event[data-lines="1"] .tt-event-detail{color:#b6efdc}.tt-event[data-lines="2"] .tt-event-detail{color:#ffd19a}.tt-event[data-lines="3"] .tt-event-detail{color:#ddc3ff}
+.tt-event .tt-b2b{display:block;align-self:center;padding:4px 0 0;margin:2px 0 0;border:0;background:transparent;box-shadow:none;transform:none;font-size:clamp(12px,3.4vw,17px);letter-spacing:.09em;line-height:1.2;color:#ffe2a1;text-shadow:0 2px 0 #102944,0 0 6px #102944}
+@media(max-height:500px) and (orientation:landscape){.tt-event-detail{font-size:18px}.tt-event .tt-b2b{font-size:12px}}
+
+.tt-paused{position:absolute;z-index:4;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;max-width:calc(100% - 16px);padding:7px 11px;border:1px solid #b9cbe55c;border-radius:999px;background:#14263ee6;color:#f5f9ff;font-size:13px;font-weight:800;line-height:1.4;white-space:nowrap;pointer-events:none}.tt-paused svg{width:14px;height:14px;flex:none}
