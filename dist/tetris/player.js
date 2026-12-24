@@ -1,4 +1,4 @@
-import{TetrisGame}from'./core.js?v=tetris-v1';import{CLEAR_BADGES,createDropEffects}from'./effects.js?v=tetris-callout-v6';import{drawBoard,drawMini}from'./renderer.js?v=tetris-v1';import{GameClock}from'../game-clock.js?v=20261027-snake-retired';
+import{TetrisGame}from'./core.js?v=tetris-v1';import{CLEAR_BADGES,createDropEffects}from'./effects.js?v=tetris-hierarchy-v7';import{drawBoard,drawMini}from'./renderer.js?v=tetris-v1';import{GameClock}from'../game-clock.js?v=20261027-snake-retired';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const timeLabel=ms=>{const sec=Math.floor(Math.max(0,ms)/1000);return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');};
 export function createTetrisPlayer(host,{seed,battle=false,startAt=0,serverOffset=0,signal,onLock,onOver,onClose=()=>{},onLeave=onClose}={}){
