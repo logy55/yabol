@@ -12,6 +12,7 @@ export async function renderTool(main, key, context={}) {
   else if (key === 'arrow-escape') {const {renderArrowEscape}=await import('./arrow-escape.js?v=20261205-cube-opening2');await renderArrowEscape(main,context);}
   else if (key === 'baseball') {const {renderBaseballGame}=await import('./baseball-game.js?v=20261028-clean-heading');await renderBaseballGame(main,context);}
   else if (key === '2048') {const {render2048}=await import('./game2048.js?v=20261028-clean-heading');await render2048(main,context);}
+  else if (key === 'tetris') {const {renderTetris}=await import('./tetris.js?v=tetris-v1');await renderTetris(main,context);}
   else if (key === 'solitaire') {const {renderSolitaire}=await import('./solitaire.js?v=20261115-free-recycle');await renderSolitaire(main,context);}
   else if (key === 'snake') {const {renderSnake}=await import('./snake.js?v=20261027-snake-edge');await renderSnake(main,context);}
   else if (key === 'settlement') renderSettlement(main,context);
@@ -22,9 +23,9 @@ export async function renderTool(main, key, context={}) {
 
 // One heading contract for every mini game, including room-based games.
 function normalizeGameHeading(main){
-  const page=main.querySelector(':scope > :is(.ladder-room-page,.rummikub-room-page,.baseball-page,.game2048-page,.solitaire-page,.snake-page,.arrow-page)');
+  const page=main.querySelector(':scope > :is(.ladder-room-page,.rummikub-room-page,.baseball-page,.game2048-page,.solitaire-page,.snake-page,.arrow-page,.tetris-page)');
   if(!page)return;
-  const heading=page.querySelector(':scope > :is(.board-heading,.intro,.game2048-intro,.solitaire-intro,.snake-intro,.arrow-intro)'),title=heading?.querySelector('h1');
+  const heading=page.querySelector(':scope > :is(.board-heading,.intro,.game2048-intro,.solitaire-intro,.snake-intro,.arrow-intro,.tetris-intro)'),title=heading?.querySelector('h1');
   if(!title)return;
   heading.classList.add('mini-game-heading');
   let eyebrow=heading.querySelector('.eyebrow,.g-eyebrow,.sol-eyebrow,.sn-eyebrow,.mini-game-eyebrow');
