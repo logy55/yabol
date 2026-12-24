@@ -27,9 +27,13 @@
 @keyframes tt-clear-fly{0%{opacity:0;transform:translate(108%,-50%) scale(.94)}22%{opacity:1;transform:translate(-2%,-50%) scale(1.04)}32%,68%{opacity:1;transform:translate(0,-50%) scale(1)}100%{opacity:0;transform:translate(-112%,-50%) scale(.96)}}
 .tt-chain{position:absolute;z-index:2;bottom:15%;left:9px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none}
 .tt-b2b{padding:5px 8px;border:1px solid #d4b16d;background:#172c45ec;color:#ffe5a5;font-family:Impact,"Arial Black",system-ui,sans-serif;font-size:10px;font-style:italic;font-weight:900;letter-spacing:.025em;box-shadow:2px 2px 0 #06172b;transform:skewY(-4deg)}
-.tt-combo{display:flex;align-items:baseline;gap:4px;padding:2px 10px 4px 6px;border-bottom:3px solid #9dcceb;background:#162e48ed;transform:skewY(-4deg);color:#e0f3ff;line-height:1;text-shadow:2px 2px 0 #102944}
+.tt-combo{display:flex;align-items:baseline;gap:4px;padding:2px 10px 4px 6px;border:0;background:transparent;transform:skewY(-4deg);color:#e0f3ff;line-height:1;text-shadow:2px 2px 0 #102944}
 .tt-combo strong{font-family:Impact,"Arial Black",system-ui,sans-serif;font-size:36px;font-style:italic;font-weight:900;color:#f7dc99;-webkit-text-stroke:.5px #a57833}.tt-combo span{font-family:Impact,"Arial Black",system-ui,sans-serif;font-size:14px;font-style:italic;font-weight:900;letter-spacing:.02em}.tt-combo-pop{animation:tt-combo-pop .22s ease-out}
 @keyframes tt-combo-pop{0%{transform:skewY(-4deg) scale(.8)}60%{transform:skewY(-4deg) scale(1.12)}100%{transform:skewY(-4deg) scale(1)}}
 .tt-drop-fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}.tt-board:not([data-phase=playing]) .tt-drop-fx{visibility:hidden}
 @media(max-height:500px) and (orientation:landscape){.tt-combo strong{font-size:26px}.tt-combo span{font-size:11px}.tt-b2b{font-size:8px}.tt-event-detail{font-size:12px}.tt-event-points{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.tt-event-fly{animation:none;transform:translateY(-50%)}.tt-combo-pop{animation:none}.tt-event{will-change:auto}}
+
+.tt-chain-flash{animation:tt-chain-flash 1s ease-out both}
+@keyframes tt-chain-flash{0%,72%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.tt-chain-flash{animation:none}}
