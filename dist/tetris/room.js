@@ -1,4 +1,4 @@
-import{createTetrisPlayer}from'./player.js?v=tetris-hierarchy-v7';
+import{createTetrisPlayer}from'./player.js?v=tetris-clear-v8';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export async function renderTetrisBattle(host,{db,actor,signal,isCurrent=()=>true,playerHost}={}){
  let room=null,session=null,polling=false,busy=false,disposed=false,seenRound='',offset=0,listAt=0,leaving=false;const storageKey='yabol.tetris.room.'+actor.id;
